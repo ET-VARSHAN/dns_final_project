@@ -1,0 +1,43 @@
+# ============================================================================
+#  ip_records.txt - Authoritative DNS Zone Seed Data
+# ============================================================================
+#  This file IS the "real-world style" zone table the DNS Resolution System
+#  loads on startup (menu option 11 reloads it on demand). It is read by
+#  file_storage_load() in src/file_storage.c via seed_records() in
+#  src/resolver.c - no IP addresses or domain data are hardcoded in the C
+#  source anymore, only the logic that parses this file.
+#
+#  Format (one record per line, comma-separated, trailing IP fields optional):
+#      domain,type,ttl_seconds,ip1,ip2,ip3,ip4
+#
+#  type  : A | AAAA | CNAME | MX | NS | TXT
+#  ttl   : how many seconds a resolver may cache this answer
+#  ip1-4 : up to 4 values per domain; multiple values simulate CDN-style
+#          round-robin load balancing (the resolver rotates through them)
+#
+#  Lines starting with '#' and blank lines are ignored.
+# ============================================================================
+
+# --- Public internet domains ------------------------------------------------
+google.com,A,300,142.250.64.78,142.250.64.110
+www.google.com,CNAME,300,google.com
+cloudflare.com,A,300,104.16.132.229,104.16.133.229
+github.com,A,600,140.82.112.3
+anthropic.com,A,600,104.18.10.234,104.18.11.234
+wikipedia.org,A,900,208.80.154.224
+amazon.com,A,300,205.251.242.103,52.94.225.248
+netflix.com,A,120,52.6.68.24,34.210.255.1
+mail.google.com,MX,300,64.233.184.27
+ns1.google.com,NS,3600,216.239.32.10
+
+# --- CDN-style multi-IP record (round-robin load balancing demo) -----------
+cdn.example.com,A,60,23.1.10.10,23.1.10.11,23.1.10.12,23.1.10.13
+
+# --- Simulated internal / enterprise network --------------------------------
+intranet.company.local,A,3600,10.0.1.10
+fileserver.company.local,A,3600,10.0.1.20
+mail.company.local,MX,3600,10.0.1.30
+vpn.company.local,A,1800,10.0.1.40
+
+# --- TXT record example ------------------------------------------------------
+spf.example.com,TXT,3600,v=spf1 include:_spf.google.com ~all

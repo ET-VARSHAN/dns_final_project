@@ -1,0 +1,20 @@
+# ============================================================================
+#  upstream_servers.txt - Simulated Upstream DNS Infrastructure
+# ============================================================================
+#  Used by src/resolver.c to simulate the recursive-resolution walk (root ->
+#  TLD -> authoritative) that happens on a cache miss. This is purely for
+#  console narration / education - no real network queries are made.
+#
+#  Format (one server per line, comma-separated):
+#      display_name,ip_address,simulated_latency_ms
+#
+#  Lines starting with '#' and blank lines are ignored. If this file is
+#  missing, the program falls back to a small built-in default list and
+#  logs a warning.
+# ============================================================================
+
+Root Server (a.root-servers.net),198.41.0.4,40
+TLD Server (.com/.net),192.5.6.30,25
+BIND Authoritative Server,10.0.0.53,12
+Google Public DNS,8.8.8.8,15
+Cloudflare DNS,1.1.1.1,10

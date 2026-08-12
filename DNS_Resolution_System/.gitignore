@@ -1,0 +1,17 @@
+# Build outputs
+dns_system
+test_dns
+test_integration
+tests/unit/test_dns_cov
+tests/integration/test_integration_cov
+.misra_obj/
+
+# Runtime-generated files
+*.log
+zone_data.csv
+
+# Coverage artifacts
+coverage/
+*.gcno
+*.gcda
+*.gcov
